@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy AI Marketing Agent — Hệ Thống Tự Động Hóa Nội Dung Trà Cozy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4C9.5 4 5 9.5 5 16.5C5 22.8 10 27.5 16 28C22 27.5 27 22.8 27 16.5C27 9.5 22.5 4 16 4Z" fill="#E9C46A" fill-opacity="0.25" stroke="#E9C46A" stroke-width="1.8"/>
+            <path d="M16 8C12 12 11 17 16 24C21 17 20 12 16 8Z" fill="#E9C46A"/>
+            <path d="M16 14L20.5 11.5M16 18L11.5 15.5" stroke="#143628" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Trà Cozy</div>
+          <div class="brand-sub">AI Marketing Agent</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard Tổng Quan</span>
+        </button>
+        <button class="nav-item" data-view="generator">
+          <span class="nav-icon">✨</span>
+          <span>AI Content Generator</span>
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <span class="nav-icon">📅</span>
+          <span>Content Calendar</span>
+        </button>
+        <button class="nav-item" data-view="approval">
+          <span class="nav-icon">✅</span>
+          <span>Approval Center</span>
+          <span class="nav-badge" id="pendingBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-icon">📈</span>
+          <span>Reach &amp; Engagement Forecast</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Sản phẩm trọng tâm</div>
+        <div class="sidebar-card-product">🍃 Trà Cozy Túi Lọc</div>
+        <p class="sidebar-card-note">
+          Quy tắc QC: Không tự ý tuyên bố công dụng chữa bệnh/sức khỏe khi chưa có nguồn xác thực.
+        </p>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm btn-full" id="btnResetDemo">
+          ↺ Khôi phục dữ liệu mẫu
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard Tổng Quan</h1>
+            <p class="page-subtitle" id="pageSubtitle">Giám sát hệ thống 5 AI Agent sản xuất &amp; quản trị nội dung Trà Cozy túi lọc</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="mode-pill" id="aiModePill" title="Trạng thái kết nối AI">
+            <span class="status-dot demo"></span>
+            <span id="aiModeText">Chế độ Demo (Mô phỏng AI)</span>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btnOpenSettings">
+            ⚙️ Cấu hình API Key
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Views -->
+      <main class="main-content">
+        <!-- 1. DASHBOARD OVERVIEW -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="card pipeline-overview-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Kiến trúc 5 AI Agent &amp; Luồng Automation (9 Bước)</h2>
+                <p class="card-desc">Mỗi Agent đảm nhiệm một vai trò chuyên biệt và bàn giao dữ liệu có cấu trúc sang bước tiếp theo</p>
+              </div>
+              <button class="btn btn-primary btn-sm" data-goto="generator">
+                + Tạo chiến dịch mới
+              </button>
+            </div>
+            <div class="agent-flow-grid">
+              <div class="agent-mini-card">
+                <div class="agent-tag">Agent 1</div>
+                <h3>Customer Insight</h3>
+                <p>Phân loại 3 nhóm KH (Millennials, Gen Z, Gia đình), xác định nhu cầu &amp; insight.</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="agent-mini-card">
+                <div class="agent-tag">Agent 2</div>
+                <h3>Content Strategy</h3>
+                <p>Đề xuất chủ đề, Content Pillar, nền tảng, định dạng &amp; lịch đăng.</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="agent-mini-card">
+                <div class="agent-tag">Agent 3</div>
+                <h3>AI Content Creator</h3>
+                <p>Viết Hook, Caption, Kịch bản TikTok 20–45s, CTA, Hashtag đúng giọng văn.</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="agent-mini-card">
+                <div class="agent-tag">Agent 4</div>
+                <h3>Quality Control</h3>
+                <p>Kiểm tra chính tả, định vị Cozy, phát hiện tuyên bố sức khỏe thiếu căn cứ.</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="agent-mini-card highlight">
+                <div class="agent-tag">Human + Agent 5</div>
+                <h3>Duyệt &amp; Đo Lường</h3>
+                <p>Con người Approve/Edit/Reject → Lên lịch → Agent 5 phân tích hiệu quả.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-two-col">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Hiệu quả theo Nhóm Khách Hàng</h2>
+                <button class="btn btn-ghost btn-sm" data-goto="analytics">Xem chi tiết →</button>
+              </div>
+              <div id="dashboardSegmentChart" class="chart-container"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Hoạt động &amp; Nội dung gần đây</h2>
+                <button class="btn btn-ghost btn-sm" data-goto="approval">Vào Approval Center →</button>
+              </div>
+              <div id="dashboardRecentList" class="recent-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. AI CONTENT GENERATOR -->
+        <section class="view" id="view-generator">
+          <div class="generator-layout">
+            <!-- Input Form -->
+            <div class="card generator-form-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Bước 1: Nhập yêu cầu Marketing</h2>
+                  <p class="card-desc">Khởi chạy chuỗi 4 Agent tự động (Insight → Strategy → Creator → QC)</p>
+                </div>
+              </div>
+
+              <form id="generatorForm" class="form-stack">
+                <div class="form-group">
+                  <label for="topicInput">Chủ đề / Yêu cầu Marketing <span class="required">*</span></label>
+                  <textarea id="topicInput" rows="3" placeholder="VD: Giới thiệu Trà Cozy Nhài túi lọc giúp tỉnh táo nhẹ nhàng giữa giờ làm việc buổi chiều cho dân văn phòng..." required></textarea>
+                  <div class="quick-prompts">
+                    <span class="quick-label">Gợi ý nhanh:</span>
+                    <button type="button" class="chip-btn" data-prompt="Bắt trend biến hình pha Trà Cozy Đào Sả túi lọc cực chill trong 30 giây tại bàn học">Trend TikTok Gen Z</button>
+                    <button type="button" class="chip-btn" data-prompt="Giải pháp thưởng trà nhanh gọn 2 phút cho nhân viên văn phòng tránh buồn ngủ buổi chiều">Trà chiều công sở</button>
+                    <button type="button" class="chip-btn" data-prompt="Khoảnh khắc cả nhà quây quần cuối tuần bên ấm Trà Cozy Sen túi lọc ấm áp">Khoảnh khắc gia đình</button>
+                    <button type="button" class="chip-btn chip-warn" data-prompt="Trà Cozy Xanh túi lọc giúp thanh lọc cơ thể, giảm cân thần tốc và chữa mất ngủ hiệu quả">Test QC (Cảnh báo sức khỏe)</button>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="segmentSelect">Nhóm khách hàng mục tiêu</label>
+                    <select id="segmentSelect">
+                      <option value="auto">🤖 Để Agent 1 tự phân tích &amp; chọn</option>
+                      <option value="millennials">Millennials &amp; Nhân viên văn phòng</option>
+                      <option value="genz">Gen Z đô thị</option>
+                      <option value="family">Gia đình &amp; Người tiêu dùng đại chúng</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="platformSelect">Nền tảng triển khai</label>
+                    <select id="platformSelect">
+                      <option value="TikTok">TikTok</option>
+                      <option value="Facebook">Facebook</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="formatSelect">Định dạng nội dung</label>
+                    <select id="formatSelect">
+                      <option value="Video ngắn TikTok (20-45s)">Video ngắn TikTok (20–45s)</option>
+                      <option value="Storytelling thưởng trà">Storytelling về trải nghiệm thưởng trà</option>
+                      <option value="Giải trí & Bắt trend">Nội dung giải trí và bắt trend</option>
+                      <option value="Giới thiệu sản phẩm">Giới thiệu sản phẩm Trà Cozy túi lọc</option>
+                      <option value="Tương tác cộng đồng">Nội dung tương tác &amp; xây dựng cộng đồng</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="scheduleDateInput">Ngày đăng dự kiến</label>
+                    <input type="date" id="scheduleDateInput" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-full" id="btnGenerate">
+                  ✨ Generate Content (Chạy 4 AI Agents)
+                </button>
+              </form>
+            </div>
+
+            <!-- Live Agent Pipeline Execution -->
+            <div class="card pipeline-live-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Luồng xử lý &amp; Bàn giao giữa các AI Agent</h2>
+                  <p class="card-desc" id="pipelineStatusText">Nhập chủ đề bên trái và bấm Generate Content để bắt đầu</p>
+                </div>
+              </div>
+
+              <div class="pipeline-steps" id="pipelineSteps">
+                <div class="pipeline-step" data-step="1">
+                  <div class="step-header">
+                    <span class="step-badge">Agent 1</span>
+                    <span class="step-name">Customer Insight Agent</span>
+                    <span class="step-state" id="stepState1">Chờ</span>
+                  </div>
+                  <div class="step-body" id="stepBody1">
+                    <p class="muted">Phân loại 3 nhóm khách hàng, xác định nhu cầu, hành vi &amp; insight cốt lõi.</p>
+                  </div>
+                </div>
+
+                <div class="pipeline-step" data-step="2">
+                  <div class="step-header">
+                    <span class="step-badge">Agent 2</span>
+                    <span class="step-name">Content Strategy Agent</span>
+                    <span class="step-state" id="stepState2">Chờ</span>
+                  </div>
+                  <div class="step-body" id="stepBody2">
+                    <p class="muted">Xây dựng chủ đề, Content Pillar, nền tảng &amp; định dạng tối ưu.</p>
+                  </div>
+                </div>
+
+                <div class="pipeline-step" data-step="3">
+                  <div class="step-header">
+                    <span class="step-badge">Agent 3</span>
+                    <span class="step-name">AI Content Creator Agent</span>
+                    <span class="step-state" id="stepState3">Chờ</span>
+                  </div>
+                  <div class="step-body" id="stepBody3">
+                    <p class="muted">Sáng tác Hook, Caption, Kịch bản TikTok 20–45s, CTA &amp; Hashtag.</p>
+                  </div>
+                </div>
+
+                <div class="pipeline-step" data-step="4">
+                  <div class="step-header">
+                    <span class="step-badge">Agent 4</span>
+                    <span class="step-name">Content Quality Control Agent</span>
+                    <span class="step-state" id="stepState4">Chờ</span>
+                  </div>
+                  <div class="step-body" id="stepBody4">
+                    <p class="muted">Kiểm duyệt chính tả, định vị Cozy, tuyên bố sức khỏe &amp; đẩy sang Chờ phê duyệt.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-actions hidden" id="pipelineResultActions">
+                <div class="alert-success">
+                  ✅ Nội dung đã hoàn tất kiểm duyệt sơ bộ và chuyển sang trạng thái <strong>"Chờ phê duyệt"</strong> (Bước 6).
+                </div>
+                <div class="action-row">
+                  <button class="btn btn-primary" id="btnGoToApproval">Mở trong Approval Center →</button>
+                  <button class="btn btn-outline" id="btnResetPipeline">Tạo nội dung khác</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CONTENT CALENDAR -->
+        <section class="view" id="view-calendar">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Lịch Nội Dung (Content Calendar)</h2>
+                <p class="card-desc">Chỉ nội dung đã được phê duyệt (Approved) mới được đưa vào lịch đăng tải chính thức</p>
+              </div>
+              <div class="calendar-controls">
+                <select id="calendarFilterStatus" class="input-sm">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="approved">Đã phê duyệt (Sẵn sàng đăng)</option>
+                  <option value="published">Đã đăng</option>
+                  <option value="pending_approval">Chờ phê duyệt</option>
+                  <option value="rejected">Từ chối</option>
+                </select>
+                <select id="calendarFilterPlatform" class="input-sm">
+                  <option value="all">Tất cả nền tảng</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="Facebook">Facebook</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ngày đăng dự kiến</th>
+                    <th>Chủ đề &amp; Tiêu đề</th>
+                    <th>Nhóm khách hàng</th>
+                    <th>Nền tảng / Định dạng</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="calendarTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. APPROVAL CENTER -->
+        <section class="view" id="view-approval">
+          <div class="approval-layout">
+            <!-- Left List -->
+            <div class="card approval-list-card">
+              <div class="card-header">
+                <h2 class="card-title">Danh sách nội dung</h2>
+                <select id="approvalFilter" class="input-sm">
+                  <option value="pending_approval">Chờ phê duyệt</option>
+                  <option value="all">Tất cả</option>
+                  <option value="approved">Đã phê duyệt</option>
+                  <option value="rejected">Đã từ chối</option>
+                  <option value="published">Đã đăng</option>
+                </select>
+              </div>
+              <div id="approvalList" class="approval-list"></div>
+            </div>
+
+            <!-- Right Detail & Action Panel -->
+            <div class="card approval-detail-card" id="approvalDetailCard">
+              <div class="empty-state">
+                <div class="empty-icon">📋</div>
+                <h3>Chọn một nội dung để xem trước &amp; phê duyệt</h3>
+                <p>Bạn có thể xem báo cáo kiểm duyệt của Agent 4, chỉnh sửa trực tiếp, phê duyệt hoặc từ chối để AI tạo lại.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. REACH & ENGAGEMENT FORECAST -->
+        <section class="view" id="view-analytics">
+          <div class="kpi-grid" id="analyticsKpis"></div>
+
+          <!-- Social Media Trends Pulse -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">📡 Dữ liệu Xu hướng Facebook &amp; Mạng xã hội</h2>
+                <p class="card-desc">Thu thập tín hiệu xu hướng mới nhất trên Facebook &amp; TikTok để làm cơ sở dự báo khả năng tiếp cận và tương tác</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="btnRefreshTrends">
+                🔄 Cập nhật xu hướng mới
+              </button>
+            </div>
+            <div id="socialTrendsGrid" class="trend-grid"></div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Dự báo Tiếp cận &amp; Tương tác theo Nhóm Khách Hàng</h2>
+              </div>
+              <div id="analyticsSegmentChart" class="chart-container"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Dự báo theo Nền tảng (Facebook vs TikTok)</h2>
+              </div>
+              <div id="analyticsPillarChart" class="chart-container"></div>
+            </div>
+          </div>
+
+          <!-- Agent 5 Forecast & Optimization Report -->
+          <div class="card agent5-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Agent 5 — Forecast &amp; Performance Agent (Đánh giá Content đã duyệt)</h2>
+                <p class="card-desc">Đối chiếu các bài viết đã được phê duyệt với xu hướng Facebook &amp; TikTok để dự báo hiệu quả</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnRunAgent5">
+                🔄 Chạy lại dự báo Agent 5
+              </button>
+            </div>
+            <div id="agent5ReportContent" class="agent5-report"></div>
+          </div>
+
+          <!-- Approved & Published Posts Forecast Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Bảng Dự báo Khả năng Tiếp cận &amp; Tương tác (Bài đã duyệt)</h2>
+                <p class="card-desc">Đánh giá từng bài đã duyệt (Approved / Published) theo độ khớp xu hướng, dự báo Reach, Tương tác &amp; CTR</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bài viết đã duyệt</th>
+                    <th>Nền tảng / Nhóm KH</th>
+                    <th>Khớp xu hướng</th>
+                    <th>Dự báo Tiếp cận</th>
+                    <th>Dự báo Tương tác</th>
+                    <th>Dự báo CTR</th>
+                    <th>Thực tế / Cập nhật</th>
+                  </tr>
+                </thead>
+                <tbody id="publishedMetricsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: OpenAI API Key Settings -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>⚙️ Cấu hình AI Engine (OpenAI API / Chế độ Demo)</h3>
+        <button class="modal-close" id="btnCloseSettings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">
+          Nếu bạn nhập <strong>OpenAI API Key</strong>, hệ thống 5 Agent sẽ gọi trực tiếp OpenAI API (<code>gpt-4o-mini</code>) cho từng bước phân tích, sáng tạo và kiểm duyệt. Nếu để trống, hệ thống chạy ở <strong>Chế độ Demo</strong> với bộ mô phỏng AI thông minh dành riêng cho Trà Cozy.
+        </p>
+        <div class="form-group">
+          <label for="apiKeyInput">OpenAI API Key (tùy chọn)</label>
+          <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="modelSelect">Model OpenAI</label>
+          <select id="modelSelect">
+            <option value="gpt-4o-mini">gpt-4o-mini (Nhanh, tiết kiệm)</option>
+            <option value="gpt-4o">gpt-4o (Chất lượng cao)</option>
+          </select>
+        </div>
+        <div class="modal-note small">
+          🔒 API Key chỉ được lưu cục bộ trong trình duyệt (<code>localStorage</code>) của bạn.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnClearApiKey">Xóa Key (Dùng Demo)</button>
+        <button class="btn btn-primary" id="btnSaveSettings">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Update Metrics -->
+  <div class="modal-backdrop hidden" id="metricsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📊 Cập nhật hiệu quả bài đăng</h3>
+        <button class="modal-close" id="btnCloseMetrics">&times;</button>
+      </div>
+      <form id="metricsForm">
+        <div class="modal-body">
+          <input type="hidden" id="metricsContentId" />
+          <div class="metrics-target-title" id="metricsTargetTitle"></div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="metricViews">Lượt xem (Views)</label>
+              <input type="number" id="metricViews" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="metricReach">Lượt tiếp cận (Reach)</label>
+              <input type="number" id="metricReach" min="0" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="metricEngagement">Tương tác (Like, Cmt, Share)</label>
+              <input type="number" id="metricEngagement" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="metricCtr">CTR (%)</label>
+              <input type="number" id="metricCtr" min="0" max="100" step="0.1" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="btnCancelMetrics">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu số liệu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/agents.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
